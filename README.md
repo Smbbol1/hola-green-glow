@@ -1,26 +1,23 @@
-# Hola Green Glow
+# AndroidBase
 
-hola quiero que me crees unaaplicación para android que al abrir salga una pantalla verde y con letras blancas al centro que diga hola
+Esqueleto de aplicación Android nativa en Kotlin, con Gradle Kotlin DSL, recursos XML y Android Gradle Wrapper.
 
-This project was built with [Lovable](https://lovable.dev).
+- Paquete / identificador provisional: `com.example.app`
+- Nombre provisional: `Mi aplicación`
+- Activity inicial: `MainActivity`
+- No utiliza Flutter, React Native ni Capacitor.
+- No incluye GitHub Actions ni keystores externos.
 
-**Live app**: https://hola-green-glow.lovable.app
+## Requisitos
 
-## Build with Lovable
+JDK 17 o posterior y Android SDK con Android Platform 35 y Build Tools 35.0.0.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0906c1e5-caaa-4bb4-b164-d358b7f1d251).
+## Compilar APK de depuración
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+./gradlew assembleDebug
 ```
+
+Salida: `app/build/outputs/apk/debug/app-debug.apk`. Android Gradle Plugin crea y usa la clave de depuración local estándar automáticamente.
+
+El nombre e identificador de aplicación son provisionales y se pueden cambiar cuando se definan los datos definitivos.
