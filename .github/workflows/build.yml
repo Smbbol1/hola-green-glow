@@ -33,6 +33,7 @@ jobs:
           import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
           export default defineConfig({
+            base: './',
             tanstackStart: {
               spa: {
                 enabled: true,
@@ -45,7 +46,16 @@ jobs:
 
       - name: Inicializar Android con Capacitor y compilar APK
         run: |
-          npx cap init "MP4toGIF" "com.smbbol1.mp4togif" --web-dir .output/public || true
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.smbbol1.main1",
+            "appName": "main1",
+            "webDir": ".output/public",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
           npx cap add android || true
           npx cap sync android
           cat << 'EOF' >> android/app/build.gradle
@@ -61,6 +71,6 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MP4toGIF-debug-apk
+          name: main1-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
